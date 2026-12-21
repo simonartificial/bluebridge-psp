@@ -1,0 +1,23 @@
+# PSP build output
+*.o
+*.elf
+*.prx
+EBOOT.PBP
+PARAM.SFO
+psp/plugin/exports.c
+psp/app/BlueBridge*.S
+psp/app/preview/out/
+psp/out/
+
+# Pico build output
+pico/build/
+
+# Python
+__pycache__/
+.venv/
+
+# Windows download markers
+*:Zone.Identifier
+
+# Private notes, kept only on the developer's PC
+CLAUDE.md

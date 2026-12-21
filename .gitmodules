@@ -1,0 +1,3 @@
+[submodule "pico/external/bluepad32"]
+	path = pico/external/bluepad32
+	url = https://github.com/ricardoquesada/bluepad32.git

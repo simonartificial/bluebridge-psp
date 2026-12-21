@@ -1,0 +1,4 @@
+# Lets normal users open the PSP's BlueBridge USB device (054c:01cb).
+# Install: sudo cp 99-bluebridge.rules /etc/udev/rules.d/
+#          sudo udevadm control --reload-rules
+SUBSYSTEM=="usb", ATTR{idVendor}=="054c", ATTR{idProduct}=="01cb", MODE="0666"
