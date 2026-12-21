@@ -15,6 +15,11 @@ Bluetooth controller  ~~~>  Pico W  --- USB cable --->  PSP
 - The controller can put the PSP to sleep, or into a standby that the
   controller can also end.
 
+> **Next: PSwitchP**, a Switch-like cradle for the PSP. Put the PSP in it to play
+> on the TV with a controller, and take it out to play on the go as always. No
+> physical modification of the PSP. Help build and test it:
+> **[ko-fi.com/ngager](https://ko-fi.com/ngager)**
+
 **BlueBridge needs the ARK-4 custom firmware.** It doesn't support others.
 
 ![The BlueBridge app](docs/images/app-home.png)
@@ -26,6 +31,7 @@ Bluetooth controller  ~~~>  Pico W  --- USB cable --->  PSP
 [FAQ](#faq) ·
 [If it doesn't work](#if-it-doesnt-work) ·
 [Build it yourself](#build-it-yourself) ·
+[PSwitchP and next steps](#pswitchp-and-next-steps) ·
 [Licence](#licence)
 
 ## What you need
@@ -319,6 +325,34 @@ You don't need this to use BlueBridge.
 - [The build on GitHub](.github/workflows/build.yml) shows the exact versions.
 - `docs/` has the test procedures, and `protocol/` what the Pico and the PSP
   send each other.
+
+## PSwitchP and next steps
+
+BlueBridge is the first part of a bigger idea: **PSwitchP**, a cradle that lets
+you use a PSP like a Nintendo Switch.
+
+- **At home:** put the PSP in the cradle, which connects it to the TV, and play
+  from the sofa with a Bluetooth controller.
+- **On the go:** take it out and keep using your PSP as always.
+- **No physical modification:** no soldering, and nothing to open or change on
+  the PSP.
+
+The controller part works today, and so does the **Screen off** standby, which
+lets the controller wake the PSP. The cradle itself and the TV connection still
+have to be built and tested.
+
+Donations help pay for the parts to build and test PSwitchP, and for hardware to
+test BlueBridge on:
+
+- **Other PSPs:** the PSP-1000, 3000, Street (E1000) and Go. Only the PSP-2000
+  has been tested.
+- **More controllers:** such as the DualShock 4, Switch Pro and Xbox Wireless.
+  Only the DualSense and one 8BitDo have been tested.
+- **Other boards:** such as the Pico 2 W, which needs its own firmware.
+
+These are plans, not promises, and BlueBridge stays free either way.
+
+**Support it at [ko-fi.com/ngager](https://ko-fi.com/ngager).** Thank you!
 
 ## Licence
 
