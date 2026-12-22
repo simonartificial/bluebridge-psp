@@ -114,7 +114,8 @@ Put the controller in pairing mode near the Pico:
 |---|---|
 | DualSense (PS5) | Hold **Create** and **PS** until the light bar flashes |
 | DualShock 4 (PS4) | Hold **Share** and **PS** until the light bar flashes |
-| Switch Pro, 8BitDo | Hold the pairing button until the lights move |
+| Switch Pro | Hold the pairing button until the lights move |
+| 8BitDo | Turn it on in the mode you want (for example Start + Y), then hold **Pair** for 3 seconds until the lights blink quickly. It pairs separately in each mode |
 | Xbox Wireless | Turn it on, then hold the pair button for 3 seconds |
 
 When the Pico's light stays on, the controller and the PSP are both connected.
@@ -208,12 +209,12 @@ BlueBridge itself was only tested with those marked "Tested".
 | Controller | |
 |---|---|
 | Sony DualSense (PS5) | **Tested** |
-| 8BitDo | **Tested** with one model. Bluepad32 lists Ultimate, Pro 2, SN30 Pro, Lite, Lite 2, M30, Zero 2, NES30 and Arcade Stick |
+| 8BitDo | **Tested**: the SN30 Pro in X-input mode (turn it on with Start + X) and Switch mode (Start + Y), and one other model. Bluepad32 also lists Ultimate, Pro 2, Lite, Lite 2, M30, Zero 2, NES30 and Arcade Stick |
 | Sony DualShock 4 (PS4) | Should work |
 | Nintendo Switch Pro | Should work |
 | Nintendo Joy-Con | Should work, but each one counts as a separate controller |
 | Nintendo Wii U Pro, Wii Remote | Should work. The Wii Remote has few buttons |
-| Xbox Wireless with Bluetooth (models 1708 and 1914), Xbox Adaptive | Should work. Update the controller's firmware first |
+| Xbox Wireless with Bluetooth (models 1708 and 1914), Xbox Adaptive | **Tested** with one Xbox Wireless controller. Update the controller's firmware first |
 | Steam Controller, Stadia | Should work after their official Bluetooth firmware update |
 | Android gamepads, SteelSeries Nimbus and others | Many should work |
 | Sony DualShock 3 (PS3) | Needs [extra steps on a computer](https://bluepad32.readthedocs.io/en/latest/pair_ds3/) to pair |
@@ -346,8 +347,8 @@ test BlueBridge on:
 
 - **Other PSPs:** the PSP-1000, 3000, Street (E1000) and Go. Only the PSP-2000
   has been tested.
-- **More controllers:** such as the DualShock 4, Switch Pro and Xbox Wireless.
-  Only the DualSense and one 8BitDo have been tested.
+- **More controllers:** such as the DualShock 4 and Switch Pro. Only the
+  DualSense, an Xbox Wireless controller and two 8BitDo pads have been tested.
 - **Other boards:** such as the Pico 2 W, which needs its own firmware.
 
 These are plans, not promises, and BlueBridge stays free either way.

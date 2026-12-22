@@ -35,6 +35,7 @@ set(BB_SOURCES
     src/bb_state.c
     src/bb_console.c
     src/bb_led.c
+    src/bb_xbox.c
 )
 
 # Only our own files: the SDK's sources (BTstack etc.) are compiled into
@@ -69,6 +70,10 @@ function(bb_add_firmware name description)
         pico_btstack_cyw43
         bluepad32
     )
+    # bb_xbox.c: the Xbox button of newer Xbox controllers.
+    target_link_options(${name} PRIVATE
+        "LINKER:--wrap=uni_hid_parser_xboxone_init_report"
+        "LINKER:--wrap=uni_hid_parser_xboxone_parse_usage")
     pico_set_program_name(${name} "BlueBridge")
     pico_set_program_description(${name} "${description}")
     pico_add_extra_outputs(${name})

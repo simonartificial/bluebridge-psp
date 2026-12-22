@@ -16,6 +16,7 @@
 #include "bb_rumble.h"
 #endif
 #include "bb_state.h"
+#include "bb_xbox.h"
 #include "bluebridge_protocol.h"
 #include "sdkconfig.h"
 
@@ -64,6 +65,11 @@ static uint8_t trigger8(int32_t v) {
     return v < 0 ? 0 : v > 255 ? 255 : (uint8_t)v;
 }
 
+// Some controllers report L2 and R2 only as analog triggers (an Xbox
+// controller with older firmware, or an 8BitDo pad pretending to be one), so
+// pressing a trigger an eighth of the way also presses the button.
+#define TRIGGER_PRESSED 128  // of 1023
+
 // Bluepad32 uses a positional layout: A is the bottom face button (Cross on
 // a PlayStation pad), B the right one, X the left one, Y the top one.
 static uint32_t map_buttons(const uni_gamepad_t* gp) {
@@ -77,6 +83,8 @@ static uint32_t map_buttons(const uni_gamepad_t* gp) {
     if (gp->buttons & BUTTON_SHOULDER_R) b |= BB_BTN_R1;
     if (gp->buttons & BUTTON_TRIGGER_L) b |= BB_BTN_L2;
     if (gp->buttons & BUTTON_TRIGGER_R) b |= BB_BTN_R2;
+    if (gp->brake >= TRIGGER_PRESSED) b |= BB_BTN_L2;
+    if (gp->throttle >= TRIGGER_PRESSED) b |= BB_BTN_R2;
     if (gp->buttons & BUTTON_THUMB_L) b |= BB_BTN_L3;
     if (gp->buttons & BUTTON_THUMB_R) b |= BB_BTN_R3;
 
@@ -155,6 +163,7 @@ static uni_error_t plat_on_device_discovered(bd_addr_t addr, const char* name, u
 }
 
 static void plat_on_device_connected(uni_hid_device_t* d) {
+    bb_xbox_forget(uni_hid_device_get_idx_for_instance(d));
     printf("BB connected: %s\n", d->name);
 }
 
